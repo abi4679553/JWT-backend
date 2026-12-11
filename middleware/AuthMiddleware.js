@@ -5,7 +5,7 @@ const AuthMiddleware = (req, res, next) => {
     const authHeader = req.headers.authorization;
 
     if (!authHeader || !authHeader.startsWith("Bearer ")) {
-        return res.json({ success:false, message: "Token required"});
+        return res.json({ success: false, message: " access Token required" });
     }
 
     const token = authHeader.split(" ")[1];
@@ -14,7 +14,8 @@ const AuthMiddleware = (req, res, next) => {
 
         const decoded = jwt.verify(
             token,
-            process.env.JWT_SECRET
+            process.env.ACCESS_TOKEN_SECRET,
+            { algorithms: ["HS256"] }
         );
 
         req.user = decoded;
@@ -23,7 +24,8 @@ const AuthMiddleware = (req, res, next) => {
 
     } catch (error) {
 
-        return res.json({success:false, message: "Invalid or Expired Token"
+        return res.json({
+            success: false, message: "Invalid or Expired Token"
         });
 
     }
